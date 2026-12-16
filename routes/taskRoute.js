@@ -1,0 +1,29 @@
+import express from "express";
+import {
+  createTaskController,
+  bulkCreateTasksController,
+  getAllTasksController,
+  getTaskByIdController,
+  updateTaskByIdController,
+  deleteTaskController,
+} from "../controller/taskController.js";
+
+import authMiddleware from "../middleware/authMiddleware.js";
+
+const taskRouter = express.Router();
+
+taskRouter.use(authMiddleware);
+
+taskRouter.post("/", createTaskController);
+
+taskRouter.post("/bulk", bulkCreateTasksController);
+
+taskRouter.get("/", getAllTasksController);
+
+taskRouter.get("/:id", getTaskByIdController);
+
+taskRouter.patch("/:id", updateTaskByIdController);
+
+taskRouter.delete("/:id", deleteTaskController);
+
+export default taskRouter;

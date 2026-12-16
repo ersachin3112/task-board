@@ -1,0 +1,28 @@
+
+
+{
+  "development": {
+    "username": "testworksachin",
+    "password": null,
+    "database": "taskboard",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "test": {
+    "username": "testworksachin",
+    "password": null,
+    "database": "taskboard",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dialect": "postgres"
+  },
+  "production": {
+    "username": "testworksachin",
+    "password": null,
+    "database": "taskboard",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dialect": "postgres"
+  }
+}
