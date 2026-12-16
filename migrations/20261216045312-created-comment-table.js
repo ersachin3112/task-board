@@ -1,7 +1,8 @@
 "use strict";
+import { DataTypes } from "sequelize";
 
 /** @type {import('sequelize-cli').Migration} */
-module.exports = {
+export default {
   async up(queryInterface, Sequelize) {
     /**
      * Add altering commands here.
@@ -21,14 +22,14 @@ module.exports = {
           type: DataTypes.INTEGER,
           allowNull: false,
           foreignKey: true,
-          references: { model: "User", key: "id" },
+          references: { model: "users", key: "id" },
           onDelete: "CASCADE",
         },
         taskId: {
           type: DataTypes.INTEGER,
           allowNull: false,
           foreignKey: true,
-          references: { model: "Task", key: "id" },
+          references: { model: "tasks", key: "id" },
           onDelete: "CASCADE",
         },
         description: {
@@ -50,5 +51,6 @@ module.exports = {
      * Example:
      * await queryInterface.dropTable('users');
      */
+    await queryInterface.dropTable("comments");
   },
 };

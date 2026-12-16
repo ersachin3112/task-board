@@ -16,14 +16,14 @@ const Comment = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
       foreignKey: true,
-      references: { model: "User", key: "id" },
+      references: { model: "users", key: "id" },
       onDelete: "CASCADE",
     },
     taskId: {
       type: DataTypes.INTEGER,
       allowNull: false,
       foreignKey: true,
-      references: { model: "Task", key: "id" },
+      references: { model: "tasks", key: "id" },
       onDelete: "CASCADE",
     },
     description: {
