@@ -31,4 +31,4 @@ const getAllBoards = async () => {
   }
 };
 
-export { createBoard, getAllBoards };
+export { createBoard, getBoardbyId, getAllBoards };

@@ -4,6 +4,7 @@ import taskRouter from "../routes/taskRoute.js";
 import userRouter from "../routes/userRoute.js";
 import healthRouter from "../routes/healthRoute.js";
 import boardRouter from "../routes/boardRoute.js";
+import commentRouter from "../routes/commentRoute.js";
 /*
 
 
@@ -352,6 +353,7 @@ app.use("/task", taskRouter);
 app.use("/user", userRouter);
 app.use("/health", healthRouter);
 app.use("/board", boardRouter);
+app.use("/comment", commentRouter);
 
 async function startServer() {
   try {
