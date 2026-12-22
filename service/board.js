@@ -1,4 +1,4 @@
-import Board from "../model/board";
+import Board from "../model/board.js";
 import HttpError from "../middleware/httpError.js";
 
 const createBoard = async ({ title, createdByUserId }) => {
@@ -22,9 +22,14 @@ const getBoardbyId = async (id) => {
   }
 };
 
-const getAllBoards = async () => {
+const getAllBoards = async (userId) => {
   try {
-    const boards = await Board.findAll();
+    const boards = await Board.findAll({
+      where: {
+        createdByUserId: userId, // Assuming req.user.id is available in the context
+      },
+    });
+
     return boards;
   } catch (err) {
     throw new HttpError(503, "BOARD_FETCHING_FAILED", err.message);
