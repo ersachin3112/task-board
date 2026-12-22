@@ -53,5 +53,3 @@ User.hasMany(Board, { foreignKey: "createdByUserId" });
 Board.belongsTo(User, { foreignKey: "createdByUserId" });
 
 export default User;
-
-export { sequelize };

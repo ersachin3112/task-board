@@ -1,5 +1,7 @@
 import Task from "../model/task.js";
 import HttpError from "../middleware/httpError.js";
+import Label from "../model/label.js";
+import { Op } from "sequelize";
 
 const createTask = async ({ title, description, status, boardId }) => {
   try {
@@ -9,6 +11,7 @@ const createTask = async ({ title, description, status, boardId }) => {
       status,
       boardId,
     });
+    return task;
   } catch (err) {
     throw new HttpError(503, "TASK_CREATION_FAILED", err.message);
   }
@@ -36,10 +39,44 @@ const bulkCreateTasks = async (tasksData) => {
   }
 };
 
-const getAllTasks = async () => {
+const getAllTasks = async ({ search, status, page = 1, limit = 5 }) => {
   try {
-    const tasks = await Task.findAll();
-    return tasks;
+    let where = {};
+
+    if (search) {
+      where = {
+        [Op.or]: {
+          title: {
+            [Op.like]: `%${search}%`,
+          },
+          description: {
+            [Op.like]: `%${search}%`,
+          },
+        },
+      };
+    }
+
+    if (status) {
+      where = {
+        // status: {
+        //   [Op.eq]: status,
+        // },
+        ...where,
+        status,
+      };
+    }
+
+    const offset = (page - 1) * limit;
+
+    const tasks = await Task.findAndCountAll({
+      where,
+      include: {
+        model: Label,
+      },
+      limit,
+      offset,
+    });
+    return { tasks: tasks.rows, count: tasks.count }; // tasks;
   } catch (err) {
     throw new HttpError(503, "TASK_FETCHING_FAILED", err.message);
   }
@@ -50,7 +87,11 @@ const getTaskById = async (id) => {
     if (!id) {
       throw new HttpError(400, "INVALID_TASK_ID", "Task ID is required");
     }
-    const task = await Task.findByPk(id);
+    const task = await Task.findByPk(id, {
+      include: {
+        model: Label,
+      },
+    });
     if (!task) {
       throw new HttpError(404, "TASK_NOT_FOUND", "Task not found");
     }
@@ -60,7 +101,8 @@ const getTaskById = async (id) => {
   }
 };
 
-const updateTaskById = async (id) => {
+//updateTaskByID({id:2,title:"milk",description:"hf",status:"jkb"})
+const updateTaskById = async ({ id, title, description, status }) => {
   try {
     if (!id) {
       throw new HttpError(400, "INVALID_TASK_ID", "Task ID is required");
@@ -73,9 +115,9 @@ const updateTaskById = async (id) => {
     }
 
     const updatedTask = await task.update({
-      title: task.title,
-      description: task.description,
-      status: task.status,
+      title: title,
+      description: description,
+      status: status,
     });
 
     return updatedTask;
@@ -104,6 +146,33 @@ const deleteTask = async (id) => {
   }
 };
 
+const addLabelToTask = async (taskId, labelId) => {
+  try {
+    if (!taskId) {
+      throw new HttpError(400, "INVALID_TASK_ID", "Task ID is required");
+    }
+    if (!labelId) {
+      throw new HttpError(400, "INVALID_LABEL_ID", "Label ID is required");
+    }
+
+    const task = await Task.findByPk(taskId);
+    if (!task) {
+      throw new HttpError(404, "TASK_NOT_FOUND", "Task not found");
+    }
+
+    const label = await Label.findByPk(labelId);
+    if (!label) {
+      throw new HttpError(404, "LABEL_NOT_FOUND", "Label not found");
+    }
+
+    await task.addLabel(label);
+
+    return task;
+  } catch (err) {
+    throw new HttpError(503, "TASK_LABEL_FAILED", err.message);
+  }
+};
+
 export {
   createTask,
   bulkCreateTasks,
@@ -111,4 +180,5 @@ export {
   getTaskById,
   updateTaskById,
   deleteTask,
+  addLabelToTask,
 };

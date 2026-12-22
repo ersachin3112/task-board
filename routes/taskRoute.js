@@ -6,6 +6,7 @@ import {
   getTaskByIdController,
   updateTaskByIdController,
   deleteTaskController,
+  addLabelToTaskController,
 } from "../controller/taskController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -25,5 +26,7 @@ taskRouter.get("/:id", getTaskByIdController);
 taskRouter.patch("/:id", updateTaskByIdController);
 
 taskRouter.delete("/:id", deleteTaskController);
+
+taskRouter.post("/:id/labels", addLabelToTaskController);
 
 export default taskRouter;

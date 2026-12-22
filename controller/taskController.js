@@ -5,6 +5,7 @@ import {
   getTaskById,
   updateTaskById,
   deleteTask,
+  addLabelToTask,
 } from "../service/task.js";
 
 const createTaskController = async (req, res) => {
@@ -57,13 +58,17 @@ const bulkCreateTasksController = async (req, res) => {
 };
 
 const getAllTasksController = async (req, res) => {
+  const { search, status, page = 1, limit = 5 } = req.query;
   try {
     // tasks fetched
-    const tasks = await getAllTasks();
+    const { tasks, count } = await getAllTasks({ search, status, page, limit });
 
     res.status(200).json({
       status: 200,
       message: "tasks fetched",
+      page,
+      limit,
+      count,
       tasks,
     });
   } catch (err) {
@@ -99,8 +104,15 @@ const getTaskByIdController = async (req, res) => {
 
 const updateTaskByIdController = async (req, res) => {
   try {
-    const updatedTask = await updateTaskById(req.params.id, req.body);
+    //  const updatedTask = await updateTaskById(req.params.id, req.body);
+    const { title, description, status } = req.body;
 
+    const updatedTask = await updateTaskById({
+      id: req.params.id,
+      title,
+      description,
+      status,
+    });
     res.status(200).json({
       status: 200,
       message: "task updated",
@@ -128,6 +140,22 @@ const deleteTaskController = async (req, res) => {
   }
 };
 
+const addLabelToTaskController = async (req, res) => {
+  try {
+    const task = await addLabelToTask(req.params.id, req.body.labelId);
+
+    res.status(200).json({
+      status: 200,
+      message: "label added to task",
+      task,
+    });
+  } catch (err) {
+    res.status(503).json({
+      message: err.message,
+    });
+  }
+};
+
 export {
   createTaskController,
   bulkCreateTasksController,
@@ -135,4 +163,5 @@ export {
   getTaskByIdController,
   updateTaskByIdController,
   deleteTaskController,
+  addLabelToTaskController,
 };
