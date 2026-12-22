@@ -1,42 +1,72 @@
-import User from "../model/user";
-import HttpError from "../middleware/httpError.js";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import User from "../model/user.js";
 
-const createUser = async ({ name, email, password }) => {
-  try {
-    const normalizedEmail = email.trim().toLowerCase();
+const SALT_ROUNDS = 10;
 
-    const existingUser = await User.findOne({
-      where: { email: normalizedEmail },
-    });
-
-    if (existingUser) {
-      throw new HttpError(
-        409,
-        "EMAIL_ALREADY_REGISTERED",
-        "Email is already registered.",
-      );
-    }
-
-    const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
-
-    const user = await User.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      password: hashedPassword,
-    });
-  } catch (err) {
-    throw new HttpError(503, "USER_CREATION_FAILED", err.message);
+const registerUser = async ({ name, email, password }) => {
+  if (!name || !email || !password) {
+    const err = new Error("Name, email, and password are required.");
+    err.statusCode = 400;
+    throw err;
   }
 
-  //User.create();
+  const normalizedEmail = email.trim().toLowerCase();
+  const existingUser = await User.findOne({
+    where: { email: normalizedEmail },
+  });
+  if (existingUser) {
+    const err = new Error("Email is already registered.");
+    err.statusCode = 409;
+    throw err;
+  }
+
+  const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+  const user = await User.create({
+    name: name.trim(),
+    email: normalizedEmail,
+    password: hashedPassword,
+  });
+
+  return { id: user.id, name: user.name, email: user.email };
 };
 
-const deleteUser = () => {};
+const loginUser = async ({ email, password }) => {
+  if (!email || !password) {
+    const err = new Error("Email and password are required.");
+    err.statusCode = 400;
+    throw err;
+  }
 
-const getUser = () => {};
+  const normalizedEmail = email.trim().toLowerCase();
+  const user = await User.findOne({ where: { email: normalizedEmail } });
+  if (!user) {
+    const err = new Error("Invalid email or password.");
+    err.statusCode = 401;
+    throw err;
+  }
 
-const updateUser = () => {};
+  const isPasswordValid = await bcrypt.compare(password, user.password);
+  if (!isPasswordValid) {
+    const err = new Error("Invalid email or password.");
+    err.statusCode = 401;
+    throw err;
+  }
 
-const getAllUsers = () => {};
+  const token = jwt.sign(
+    { id: user.id, email: user.email },
+    process.env.SECRET,
+    { expiresIn: "1d" },
+  );
 
-export { createUser, deleteUser, getUser, updateUser, getAllUsers };
+  return {
+    token,
+    user: { id: user.id, name: user.name, email: user.email },
+  };
+};
+
+const logoutUser = async () => {
+  return { message: "Logout successful." };
+};
+
+export { registerUser, loginUser, logoutUser };
