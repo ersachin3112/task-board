@@ -4,6 +4,7 @@ import {
   createCommentController,
   getAllCommentsController,
   getCommentByIdController,
+  getCommentByTaskIdController,
   updateCommentByIdController,
   deleteCommentController,
 } from "../controller/commentController.js";
@@ -17,6 +18,8 @@ commentRouter.use(authMiddleware);
 commentRouter.post("/", createCommentController);
 
 commentRouter.get("/", getAllCommentsController);
+
+commentRouter.get("/task", getCommentByTaskIdController);
 
 commentRouter.get("/:id", getCommentByIdController);
 

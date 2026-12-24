@@ -17,9 +17,9 @@ taskRouter.use(authMiddleware);
 
 taskRouter.post("/", createTaskController);
 
-taskRouter.post("/bulk", bulkCreateTasksController);
-
 taskRouter.get("/", getAllTasksController);
+
+taskRouter.post("/bulk", bulkCreateTasksController);
 
 taskRouter.get("/:id", getTaskByIdController);
 

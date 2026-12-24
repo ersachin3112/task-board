@@ -11,7 +11,7 @@ const boardRouter = express.Router();
 boardRouter.use(authMiddleware);
 
 boardRouter.post("/", createBoardController);
-boardRouter.get("/:id", getBoardByIdController);
 boardRouter.get("/", getAllBoardsController);
+boardRouter.get("/:id", getBoardByIdController);
 
 export default boardRouter;

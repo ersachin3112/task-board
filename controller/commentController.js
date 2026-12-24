@@ -2,6 +2,7 @@ import {
   createComment,
   getAllComments,
   getCommentById,
+  getCommentByTaskId,
   updateCommentById,
   deleteComment,
 } from "../service/comment.js";
@@ -65,6 +66,29 @@ const getCommentByIdController = async (req, res) => {
   }
 };
 
+const getCommentByTaskIdController = async (req, res) => {
+  try {
+    const comment = await getCommentByTaskId(req.query.taskId);
+
+    if (!comment) {
+      return res.status(404).json({
+        status: 404,
+        message: "comment on this Task not found",
+      });
+    }
+
+    res.status(200).json({
+      status: 200,
+      message: "comment fetched",
+      comment,
+    });
+  } catch (err) {
+    res.status(503).json({
+      message: err.message,
+    });
+  }
+};
+
 const updateCommentByIdController = async (req, res) => {
   try {
     const updatedComment = await updateCommentById({
@@ -103,6 +127,7 @@ export {
   createCommentController,
   getAllCommentsController,
   getCommentByIdController,
+  getCommentByTaskIdController,
   updateCommentByIdController,
   deleteCommentController,
 };

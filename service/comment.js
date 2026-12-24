@@ -38,6 +38,29 @@ const getCommentById = async (id) => {
   }
 };
 
+const getCommentByTaskId = async (taskId) => {
+  try {
+    if (!taskId) {
+      throw new HttpError(400, "INVALID_TASK_ID", "TASK ID is required");
+    }
+    const comment = await Comment.findAll({
+      where: {
+        taskId: taskId,
+      },
+    });
+    if (!comment) {
+      throw new HttpError(
+        404,
+        "COMMENT_NOT_FOUND_ON_THIS_TASK",
+        "Comment not found on this task",
+      );
+    }
+    return comment;
+  } catch (err) {
+    throw new HttpError(503, "COMMENT_FETCHING_FAILED", err.message);
+  }
+};
+
 const updateCommentById = async ({ id, description }) => {
   try {
     if (!id) {
@@ -84,6 +107,7 @@ export {
   createComment,
   getAllComments,
   getCommentById,
+  getCommentByTaskId,
   updateCommentById,
   deleteComment,
 };
