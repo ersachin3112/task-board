@@ -58,7 +58,12 @@ const bulkCreateTasksController = async (req, res) => {
 };
 
 const getAllTasksController = async (req, res) => {
-  const { search, status, page = 1, limit = 5 } = req.query;
+  const {
+    search,
+    status,
+    page = 1,
+    limit = 5,
+  } = req.validated?.query ?? req.query;
   try {
     // tasks fetched
     const { tasks, count } = await getAllTasks({ search, status, page, limit });

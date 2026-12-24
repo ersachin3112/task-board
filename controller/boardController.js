@@ -19,6 +19,7 @@ const createBoardController = async (req, res) => {
 
 const getBoardByIdController = async (req, res) => {
   try {
+    const { id } = req.validated?.params ?? req.params;
     const board = await getBoardbyId(req.params.id);
 
     if (!board) {

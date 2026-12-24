@@ -10,23 +10,40 @@ import {
 } from "../controller/taskController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
+import { validate } from "../middleware/validate.js";
+import {
+  createTaskSchema,
+  bulkCreateTasksSchema,
+  getAllTasksSchema,
+  taskIdParamSchema,
+  updateTaskSchema,
+  addLabelToTaskSchema,
+} from "../validations/taskValidation.js";
 
 const taskRouter = express.Router();
 
 taskRouter.use(authMiddleware);
 
-taskRouter.post("/", createTaskController);
+taskRouter.post("/", validate(createTaskSchema), createTaskController);
 
-taskRouter.get("/", getAllTasksController);
+taskRouter.get("/", validate(getAllTasksSchema), getAllTasksController);
 
-taskRouter.post("/bulk", bulkCreateTasksController);
+taskRouter.post(
+  "/bulk",
+  validate(bulkCreateTasksSchema),
+  bulkCreateTasksController,
+);
 
-taskRouter.get("/:id", getTaskByIdController);
+taskRouter.get("/:id", validate(taskIdParamSchema), getTaskByIdController);
 
-taskRouter.patch("/:id", updateTaskByIdController);
+taskRouter.patch("/:id", validate(updateTaskSchema), updateTaskByIdController);
 
-taskRouter.delete("/:id", deleteTaskController);
+taskRouter.delete("/:id", validate(taskIdParamSchema), deleteTaskController);
 
-taskRouter.post("/:id/labels", addLabelToTaskController);
+taskRouter.post(
+  "/:id/labels",
+  validate(addLabelToTaskSchema),
+  addLabelToTaskController,
+);
 
 export default taskRouter;
