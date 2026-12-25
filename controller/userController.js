@@ -1,4 +1,9 @@
-import { registerUser, loginUser, logoutUser } from "../service/user.js";
+import {
+  registerUser,
+  loginUser,
+  logoutUser,
+  getUserById,
+} from "../service/user.js";
 
 const userRegisterController = async (req, res) => {
   try {
@@ -34,4 +39,24 @@ const userLogoutController = async (req, res) => {
   }
 };
 
-export { userRegisterController, userLoginController, userLogoutController };
+const currentUserController = async (req, res) => {
+  try {
+    const currentUser = await getUserById(req.user.id);
+    res.status(200).json({
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+    });
+  } catch (err) {
+    res.status(503).json({
+      message: err.message,
+    });
+  }
+};
+
+export {
+  userRegisterController,
+  userLoginController,
+  userLogoutController,
+  currentUserController,
+};

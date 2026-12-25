@@ -69,4 +69,12 @@ const logoutUser = async () => {
   return { message: "Logout successful." };
 };
 
-export { registerUser, loginUser, logoutUser };
+const getUserById = async (id) => {
+  if (!id) {
+    throw new HttpError(400, "INVALID_TASK_ID", "ID is required");
+  }
+  const user = await User.findByPk(id);
+  return user;
+};
+
+export { registerUser, loginUser, logoutUser, getUserById };
