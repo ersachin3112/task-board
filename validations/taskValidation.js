@@ -54,7 +54,7 @@ export const getAllTasksSchema = z.object({
 });
 
 // GET /tasks/:id & DELETE /tasks/:id
-export const taskIdParamSchema = z.object({
+export const taskIdQuerySchema = z.object({
   params: z.object({
     id: positiveIntId("task ID"),
   }),
