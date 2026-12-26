@@ -14,7 +14,7 @@ import {
   createCommentSchema,
   commentIdParamSchema,
   updateCommentByIdSchema,
-  taskIdParamSchema,
+  taskIdQuerySchema,
 } from "../validations/commentValidation.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -29,7 +29,7 @@ commentRouter.get("/", getAllCommentsController);
 
 commentRouter.get(
   "/task",
-  validate(taskIdParamSchema),
+  validate(taskIdQuerySchema),
   getCommentByTaskIdController,
 );
 

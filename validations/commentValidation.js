@@ -19,8 +19,8 @@ export const commentIdParamSchema = z.object({
     id: positiveIntId("comment ID"),
   }),
 });
-export const taskIdParamSchema = z.object({
-  params: z.object({
+export const taskIdQuerySchema = z.object({
+  query: z.object({
     id: positiveIntId("Task ID"),
   }),
 });

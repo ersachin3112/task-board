@@ -15,7 +15,7 @@ import authMiddleware from "../middleware/authMiddleware.js";
 
 const userRouter = express.Router();
 
-userRouter.use(authMiddleware);
+// userRouter.use(authMiddleware);
 
 userRouter.post(
   "/register",
