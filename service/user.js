@@ -72,7 +72,7 @@ const logoutUser = async () => {
 
 const getUserById = async (id) => {
   if (!id) {
-    throw new HttpError(400, "INVALID_TASK_ID", "ID is required");
+    throw new HttpError(400, "INVALID_USER_ID", "ID is required");
   }
   const user = await User.findByPk(id);
   return user;
