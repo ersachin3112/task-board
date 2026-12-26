@@ -40,6 +40,7 @@ const bulkCreateTasksController = async (req, res) => {
         title: req.body[i].title,
         description: req.body[i].description,
         status: req.body[i].status,
+        boardId: req.body[i].boardId,
       });
     }
 

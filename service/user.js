@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../model/user.js";
+import HttpError from "../middleware/httpError.js";
 
 const SALT_ROUNDS = 10;
 

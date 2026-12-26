@@ -29,6 +29,11 @@ const labelIdParamSchema = z.object({
 const updateLabelByIdSchema = z.object({
   params: z.object({ id: positiveIntId("label ID") }),
   body: z.object({
+    title: z
+      .string()
+      .trim()
+      .min(1, "Title cannot be empty")
+      .max(255, "Title cannot exceed 255 characters"),
     description: z
       .string()
       .trim()
