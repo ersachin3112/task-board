@@ -15,7 +15,7 @@ import {
   createTaskSchema,
   bulkCreateTasksSchema,
   getAllTasksSchema,
-  taskIdQuerySchema,
+  taskIdParamSchema,
   updateTaskSchema,
   addLabelToTaskSchema,
 } from "../validations/taskValidation.js";
@@ -34,11 +34,11 @@ taskRouter.post(
   bulkCreateTasksController,
 );
 
-taskRouter.get("/:id", validate(taskIdQuerySchema), getTaskByIdController);
+taskRouter.get("/:id", validate(taskIdParamSchema), getTaskByIdController);
 
 taskRouter.patch("/:id", validate(updateTaskSchema), updateTaskByIdController);
 
-taskRouter.delete("/:id", validate(taskIdQuerySchema), deleteTaskController);
+taskRouter.delete("/:id", validate(taskIdParamSchema), deleteTaskController);
 
 taskRouter.post(
   "/:id/labels",
