@@ -1,4 +1,9 @@
-import { createBoard, getBoardbyId, getAllBoards } from "../service/board.js";
+import {
+  createBoard,
+  getBoardbyId,
+  getAllBoards,
+  deleteBoardById,
+} from "../service/board.js";
 
 const createBoardController = async (req, res) => {
   try {
@@ -19,8 +24,8 @@ const createBoardController = async (req, res) => {
 
 const getBoardByIdController = async (req, res) => {
   try {
-    const { id } = req.validated?.params ?? req.params;
-    const board = await getBoardbyId(req.params.id);
+    const board = await getBoardbyId(req.params.id, req.user.id);
+    console.log("🚀 ~ getBoardByIdController ~ req.user.id:", req.user.id);
 
     if (!board) {
       return res.status(404).json({
@@ -57,8 +62,23 @@ const getAllBoardsController = async (req, res) => {
   }
 };
 
+const deleteBoardByIdController = async (req, res) => {
+  try {
+    await deleteBoardById(req.params.id, req.user.id);
+    res.status(200).json({
+      status: 200,
+      message: "Board deleted",
+    });
+  } catch (err) {
+    res.status(503).json({
+      message: err.message,
+    });
+  }
+};
+
 export {
   createBoardController,
   getBoardByIdController,
   getAllBoardsController,
+  deleteBoardByIdController,
 };
