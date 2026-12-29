@@ -1,4 +1,4 @@
-import Comment from "../model/comment.js";
+import Comment from "../model";
 import HttpError from "../middleware/httpError.js";
 
 const createComment = async ({ createdByUserId, taskId, description }) => {

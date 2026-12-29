@@ -1,7 +1,3 @@
-// Task
-//id (pk)   //title (varchar)  // status (varchar)// description (varchar)// createdAt
-//  (Date)
-
 import { DataTypes } from "sequelize";
 import sequelize from "../config/db.js";
 
@@ -11,7 +7,6 @@ const Task = sequelize.define(
     // Model attributes are defined here
     id: {
       type: DataTypes.INTEGER,
-      allowNull: false,
       primaryKey: true,
       autoIncrement: true,
     },
@@ -24,26 +19,16 @@ const Task = sequelize.define(
       type: DataTypes.ENUM("todo", "in_progress", "done"),
       allowNull: false,
       defaultValue: "todo",
-      // allowNull defaults to true
     },
     description: {
-      type: DataTypes.STRING,
-      // allowNull defaults to true
+      type: DataTypes.TEXT,
     },
     boardId: {
       type: DataTypes.INTEGER,
       allowNull: true,
-      foreignKey: true,
     },
   },
-  {
-    // Other model options go here
-    tableName: "tasks",
-    timestamps: true, // createdAt & updatedAt
-  },
+  { tableName: "tasks", name: { singular: "task", plural: "tasks" } },
 );
-
-// `sequelize.define` also returns the model
-console.log(Task === sequelize.models.Task); // true
 
 export default Task;

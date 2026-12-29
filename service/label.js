@@ -1,4 +1,4 @@
-import Label from "../model/label.js";
+import Label from "../model";
 import HttpError from "../middleware/httpError.js";
 
 const createLabel = async ({ title, description }) => {

@@ -6,7 +6,7 @@ import { DataTypes } from "sequelize";
 
 import sequelize from "../config/db.js";
 
-import Board from "./board.js";
+//import Board from "./board.js";
 
 const User = sequelize.define(
   "User",
@@ -42,14 +42,12 @@ const User = sequelize.define(
   {
     // Other model options go here
     tableName: "users",
-    timestamps: true, // createdAt & updatedAt
+    defaultScope: { attributes: { exclude: ["password"] } },
+    scopes: { withPassword: {} },
   },
 );
 
-// `sequelize.define` also returns the model
-console.log(User === sequelize.models.User); // true
-
-User.hasMany(Board, { foreignKey: "createdByUserId" });
-Board.belongsTo(User, { foreignKey: "createdByUserId" });
+//User.hasMany(Board, { foreignKey: "createdByUserId" });
+//Board.belongsTo(User, { foreignKey: "createdByUserId" });
 
 export default User;

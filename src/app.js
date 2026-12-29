@@ -24,8 +24,8 @@ async function startServer() {
     await sequelize.authenticate();
     console.log("Sequelize connected to PostgreSQL: taskboard");
 
-    await sequelize.sync({ alter: true });
-    console.log("Models synchronized with database");
+    // await sequelize.sync({ alter: true });
+    // console.log("Models synchronized with database");
 
     app.listen(port, (err) => {
       if (err) {

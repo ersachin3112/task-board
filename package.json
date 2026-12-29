@@ -6,9 +6,10 @@
   "main": "index.js",
   "scripts": {
     "migration:create": "sequelize-cli migration:generate --name",
-    "migration:run": "sequelize-cli db:migrate",
+    "migration:run": "sequelize-cli db:migrate --config config/config.js",
+    "migration:undo": "sequelize-cli db:migrate:undo --config config/config.js",
     "dev": "nodemon src/app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "NODE_ENV=test jest"
   },
   "dependencies": {
     "@types/bcrypt": "^6.0.0",

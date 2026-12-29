@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
-
 import sequelize from "../config/db.js";
-import Task from "./task.js";
+
+//import Task from "./task.js";
 
 const Board = sequelize.define(
   "Board",
@@ -22,14 +22,10 @@ const Board = sequelize.define(
       allowNull: false,
     },
   },
-  {
-    // Other model options go here
-    tableName: "boards",
-    timestamps: true, // createdAt & updatedAt
-  },
+  { tableName: "boards", name: { singular: "board", plural: "boards" } },
 );
 
-Board.hasMany(Task, { foreignKey: "boardId" });
-Task.belongsTo(Board, { foreignKey: "boardId" });
+//Board.hasMany(Task, { foreignKey: "boardId" });
+//Task.belongsTo(Board, { foreignKey: "boardId" });
 
 export default Board;

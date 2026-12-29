@@ -1,7 +1,7 @@
 import Task from "../model/task.js";
 import HttpError from "../middleware/httpError.js";
-import Label from "../model/label.js";
-import Board from "../model/board.js";
+import Label from "../model";
+import Board from "../model";
 import { Op } from "sequelize";
 
 const createTask = async ({ title, description, status, boardId }) => {
