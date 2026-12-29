@@ -1,6 +1,7 @@
 import Task from "../model/task.js";
 import HttpError from "../middleware/httpError.js";
 import Label from "../model/label.js";
+import Board from "../model/board.js";
 import { Op } from "sequelize";
 
 const createTask = async ({ title, description, status, boardId }) => {
@@ -72,6 +73,11 @@ const getAllTasks = async ({ search, status, page = 1, limit = 5 }) => {
       where,
       include: {
         model: Label,
+        model: Board,
+        attributes: [],
+        where: {
+          createdByUserId: 1,
+        },
       },
       limit,
       offset,
