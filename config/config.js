@@ -8,7 +8,7 @@ const base = {
   dialect: "postgres",
 };
 
-module.exports = {
+export default {
   development: { ...base, database: process.env.DB_NAME },
   test: { ...base, database: process.env.TEST_DB_NAME },
   production: { ...base, database: process.env.DB_NAME },

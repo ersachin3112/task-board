@@ -1,4 +1,4 @@
-import Board from "../model";
+import { Board } from "../model/index.js";
 import HttpError from "../middleware/httpError.js";
 
 const createBoard = async ({ title, createdByUserId }) => {
